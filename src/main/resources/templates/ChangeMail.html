@@ -4,44 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" sizes="32x32" th:href="@{/image/icon.png}">
-    <title>Nike Login - Enter Email</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cdn-icons-png.flaticon.com/512/706/706164.png">
+    <title>Foodie - Đăng nhập</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         /* 1. SETUP CƠ BẢN */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-        body { background-color: #fff; height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding-top: 60px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+        body { background-color: #f8f9fa; height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding-top: 60px; }
         
         /* 2. KHUNG CHỨA FORM */
-        .login-wrapper { width: 100%; max-width: 460px; padding: 0 20px; }
+        .login-wrapper { width: 100%; max-width: 460px; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
 
         /* 3. LOGO */
-        .logos { display: flex; gap: 20px; margin-bottom: 30px; }
-        .logos img { height: 20px; width: auto; display: block; }
+        .logos { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; color: #ff4757; }
+        .logos i { font-size: 28px; }
+        .brand-name { font-size: 22px; font-weight: 800; color: #333; letter-spacing: -1px; }
 
         /* 4. TEXT */
-        .login-title { font-size: 26px; font-weight: 700; line-height: 1.2; margin-bottom: 20px; max-width: 80%; }
-        .country-section { font-size: 14px; margin-bottom: 20px; color: #111; }
-        .country-section a { color: #757575; text-decoration: underline; margin-left: 5px; cursor: pointer; }
+        .login-title { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 20px; color: #2f3542; }
+        .sub-text { font-size: 14px; margin-bottom: 25px; color: #747d8c; }
 
         /* 5. FORM INPUT */
         .form-group { margin-bottom: 20px; }
         .input-wrapper { position: relative; }
 
-        input[type="text"] { width: 100%; padding: 16px; border: 1px solid #e5e5e5; border-radius: 4px; font-size: 16px; outline: none; transition: border-color 0.2s; }
-        input[type="text"]:focus { border-color: #111; }
+        input[type="text"] { width: 100%; padding: 16px; border: 1px solid #dcdde1; border-radius: 8px; font-size: 16px; outline: none; transition: all 0.2s; }
+        input[type="text"]:focus { border-color: #ff4757; box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.1); }
 
-        /* VIỀN ĐỎ KHI LỖI */
-        .input-error { border-color: #d43f3a !important; }
-
-        /* CHỮ ĐỎ DƯỚI INPUT */
-        .error-message { color: #d43f3a; font-size: 12px; margin-top: 5px; }
+        .input-error { border-color: #eb4d4b !important; }
+        .error-message { color: #eb4d4b; font-size: 12px; margin-top: 5px; font-weight: 500; }
 
         /* 6. BUTTON */
-        .btn-container { display: flex; justify-content: flex-end; }
-        .btn-continue { background-color: #111; color: white; padding: 12px 24px; border-radius: 30px; font-weight: 700; border: none; cursor: pointer; font-size: 15px; }
-        .btn-continue:hover { background-color: #333; }
+        .btn-container { display: flex; flex-direction: column; gap: 15px; }
+        .btn-continue { background-color: #ff4757; color: white; padding: 16px; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; font-size: 16px; transition: background 0.2s; }
+        .btn-continue:hover { background-color: #ff6b81; }
+        
+        .debug-box { background: #fff5f5; color: #eb4d4b; padding: 12px; margin-bottom: 20px; border: 1px solid #fab1a0; border-radius: 8px; font-size: 13px; }
     </style>
 </head>
 
@@ -49,40 +48,41 @@
 
     <div class="login-wrapper">
         <div class="logos">
-            <img src="/image/icon.png" alt="Nike">
-            <img src="/image/jordanIcon.png" alt="Jordan">
+            <i class="fa-solid fa-utensils"></i>
+            <span class="brand-name">FOODIE EXPRESS</span>
         </div>
 
         <div class="login-title">
-            Enter your email to join us or sign in.
+            Chào mừng bạn quay lại! 🍕
         </div>
-
-        <div class="country-section">
-            Vietnam <a href="#">Change</a>
-        </div>
+        
+        <p class="sub-text">Nhập email của bạn để bắt đầu đặt những món ăn nóng hổi nhất.</p>
 
         <form th:action="@{/login/check-email}" th:object="${ChangeMail}" method="POST">
 
-    <div th:if="${errorMessage}" style="background: yellow; color: red; padding: 5px; margin-bottom: 10px; border: 1px solid red;">
-        DEBUG: <span th:text="${errorMessage}"></span>
-    </div>
+            <div th:if="${errorMessage}" class="debug-box">
+                <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${errorMessage}"></span>
+            </div>
 
-    <div class="form-group">
-        <div class="input-wrapper">
-            <input type="text" placeholder="Email*" th:field="*{email}"
-                   th:classappend="${#fields.hasErrors('email')} ? 'input-error' : ''"
-                   th:style="${errorMessage != null} ? 'border-color: #d43f3a !important;' : ''">
-        </div>
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <input type="text" placeholder="Địa chỉ email của bạn*" th:field="*{email}"
+                           th:classappend="${#fields.hasErrors('email') || errorMessage != null} ? 'input-error' : ''">
+                </div>
 
-        <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                <div class="error-message" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn-continue">Tiếp tục</button>
+            </div>
+        </form>
         
-        <div class="error-message" th:if="${errorMessage}" th:text="${errorMessage}"></div>
-    </div>
-
-    <div class="btn-container">
-        <button type="submit" class="btn-continue">Continue</button>
-    </div>
-</form>
+        <div style="margin-top: 30px; font-size: 12px; color: #a4b0be; line-height: 1.6; text-align: center;">
+            Bằng cách đăng nhập, bạn đồng ý với <br>
+            <a href="#" style="color: #747d8c; font-weight: 600;">Điều khoản dịch vụ</a> và <a href="#" style="color: #747d8c; font-weight: 600;">Chính sách hoàn tiền</a> của chúng tôi.
+        </div>
     </div>
 
 </body>

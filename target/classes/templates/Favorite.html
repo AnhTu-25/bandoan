@@ -1,38 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/image/css/Favorite.css">
-    <title>Nike - Favorites</title>
-    
+    <title>Món ngon yêu thích - Foodie Express</title>
+    <style>
+        /* Tùy chỉnh màu sắc chủ đạo sang đỏ cam Foodie */
+        :root {
+            --primary-food-color: #ff4757;
+        }
+        .favourites-header-title {
+            color: #2f3542;
+        }
+        .action-icon i.fa-heart {
+            color: var(--primary-food-color);
+        }
+    </style>
 </head>
 <body>
     <header>
         <div class="top-bar-wrapper">
             <div class="inner-content top-bar-content">
-                <div class="jordan-logo">
-                    <img src="image/jordanIcon.png" alt="Jordan">
+                <div class="brand-slogan">
+                    <i class="fa-solid fa-bolt" style="color: #ffa502;"></i> <span>Giao hàng nóng hổi trong 20 phút</span>
                 </div>
                 <div class="top-right-links">
-                    <a href="#">Find a Store</a>
+                    <a href="#">Trung tâm hỗ trợ</a>
                     <span>|</span>
-                    <a href="#">Help</a>
-                    <span>|</span>
-
                     <th:block th:if="${session.loggedInUser == null}">
-                        <a href="http://localhost:8080/login">Login</a>
+                        <a href="http://localhost:8080/login">Đăng nhập</a>
                         <span>|</span>
-                        <a th:href="@{/checkMail}">Sign In</a>
+                        <a th:href="@{/checkMail}">Đăng ký</a>
                     </th:block>
 
                     <th:block th:unless="${session.loggedInUser == null}">
                         <span style="font-weight: 600;">
-                            Hi, <span th:text="${session.loggedInUser.firstName}">Member</span>
+                            Chào, <span th:text="${session.loggedInUser.firstName}">Thành viên</span>
                         </span>
                         <span>|</span>
-                        <a th:href="@{/logout}" style="color: #d43f3a;">Log Out</a>
+                        <a th:href="@{/logout}" style="color: #d43f3a;">Đăng xuất</a>
                     </th:block>
                 </div>
             </div>
@@ -40,279 +48,117 @@
 
         <nav class="main-nav-wrapper">
             <div class="inner-content">
-                <a href="http://localhost:8080/home" class="nike-logo">
-                    <img src="image/icon.png" alt="Nike">
+                <a href="http://localhost:8080/home" class="app-logo" style="text-decoration: none; display: flex; align-items: center;">
+                    <i class="fa-solid fa-utensils" style="font-size: 24px; color: #ff4757;"></i>
+                    <span style="font-weight: 900; font-size: 24px; margin-left: 10px; color: #111;">FOODIE</span>
                 </a>
 
                 <div class="nav-links">
-
-                    <div class="nav-item">
-                        <a href="#">New & Featured</a>
-                        <div class="dropdown-menu">
-                            <div class="dropdown-inner">
-                                <div class="dropdown-column">
-                                    <h3>Featured</h3>
-                                    <ul>
-                                        <li><a href="#">New Arrivals</a></li>
-                                        <li><a href="#">Bestsellers</a></li>
-                                        <li><a href="#">Member Exclusive</a></li>
-                                        <li><a href="#">SNKRS Launch Calendar</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Shop Icons</h3>
-                                    <ul>
-                                        <li><a href="#">Air Force 1</a></li>
-                                        <li><a href="#">Air Jordan 1</a></li>
-                                        <li><a href="#">Air Max</a></li>
-                                        <li><a href="#">Dunk</a></li>
-                                        <li><a href="#">Pegasus</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Trending</h3>
-                                    <ul>
-                                        <li><a href="#">Shop Sport</a></li>
-                                        <li><a href="#">Adidas vs Nike</a></li>
-                                        <li><a href="#">Retro Running</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#">Men</a>
-                        <div class="dropdown-menu">
-                            <div class="dropdown-inner">
-                                <div class="dropdown-column">
-                                    <h3>Featured</h3>
-                                    <ul>
-                                        <li><a href="#">New Arrivals</a></li>
-                                        <li><a href="#">Bestsellers</a></li>
-                                        <li><a href="#">Shop All Sale</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Shoes</h3>
-                                    <ul>
-                                        <li><a href="#">All Shoes</a></li>
-                                        <li><a href="#">Lifestyle</a></li>
-                                        <li><a href="#">Jordan</a></li>
-                                        <li><a href="#">Running</a></li>
-                                        <li><a href="#">Basketball</a></li>
-                                        <li><a href="#">Football</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Clothing</h3>
-                                    <ul>
-                                        <li><a href="#">All Clothing</a></li>
-                                        <li><a href="#">Tops & T-Shirts</a></li>
-                                        <li><a href="#">Shorts</a></li>
-                                        <li><a href="#">Hoodies & Sweatshirts</a></li>
-                                        <li><a href="#">Pants & Leggings</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Accessories</h3>
-                                    <ul>
-                                        <li><a href="#">All Accessories</a></li>
-                                        <li><a href="#">Bags & Backpacks</a></li>
-                                        <li><a href="#">Socks</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#">Women</a>
-                        <div class="dropdown-menu">
-                            <div class="dropdown-inner">
-                                <div class="dropdown-column">
-                                    <h3>Featured</h3>
-                                    <ul>
-                                        <li><a href="#">New Arrivals</a></li>
-                                        <li><a href="#">Bestsellers</a></li>
-                                        <li><a href="#">Shop All Sale</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Shoes</h3>
-                                    <ul>
-                                        <li><a href="#">All Shoes</a></li>
-                                        <li><a href="#">Lifestyle</a></li>
-                                        <li><a href="#">Running</a></li>
-                                        <li><a href="#">Gym & Training</a></li>
-                                        <li><a href="#">Jordan</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Clothing</h3>
-                                    <ul>
-                                        <li><a href="#">All Clothing</a></li>
-                                        <li><a href="#">Performance Essentials</a></li>
-                                        <li><a href="#">Sports Bras</a></li>
-                                        <li><a href="#">Pants & Leggings</a></li>
-                                        <li><a href="#">Tops & T-Shirts</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Accessories</h3>
-                                    <ul>
-                                        <li><a href="#">Bags & Backpacks</a></li>
-                                        <li><a href="#">Socks</a></li>
-                                        <li><a href="#">Hats & Headwear</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#">Kids</a>
-                        <div class="dropdown-menu">
-                            <div class="dropdown-inner">
-                                <div class="dropdown-column">
-                                    <h3>Featured</h3>
-                                    <ul>
-                                        <li><a href="#">New Arrivals</a></li>
-                                        <li><a href="#">Bestsellers</a></li>
-                                        <li><a href="#">Back to School</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Shoes</h3>
-                                    <ul>
-                                        <li><a href="#">All Shoes</a></li>
-                                        <li><a href="#">Lifestyle</a></li>
-                                        <li><a href="#">Jordan</a></li>
-                                        <li><a href="#">Football</a></li>
-                                        <li><a href="#">Running</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Clothing</h3>
-                                    <ul>
-                                        <li><a href="#">All Clothing</a></li>
-                                        <li><a href="#">Tops & T-Shirts</a></li>
-                                        <li><a href="#">Sport Bras</a></li>
-                                        <li><a href="#">Hoodies & Sweatshirts</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Kids By Age</h3>
-                                    <ul>
-                                        <li><a href="#">Older Kids (7 - 14 years)</a></li>
-                                        <li><a href="#">Younger Kids (4 - 7 years)</a></li>
-                                        <li><a href="#">Babies & Toddlers (0 - 4 years)</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#">Sale</a>
-                        <div class="dropdown-menu">
-                            <div class="dropdown-inner">
-                                <div class="dropdown-column">
-                                    <h3>Sale & Offers</h3>
-                                    <ul>
-                                        <li><a href="#">Shop All Sale</a></li>
-                                        <li><a href="#">Bestsellers</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Men's Sale</h3>
-                                    <ul>
-                                        <li><a href="#">Shoes</a></li>
-                                        <li><a href="#">Clothing</a></li>
-                                        <li><a href="#">Accessories</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Women's Sale</h3>
-                                    <ul>
-                                        <li><a href="#">Shoes</a></li>
-                                        <li><a href="#">Clothing</a></li>
-                                        <li><a href="#">Accessories</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown-column">
-                                    <h3>Kids' Sale</h3>
-                                    <ul>
-                                        <li><a href="#">Shoes</a></li>
-                                        <li><a href="#">Clothing</a></li>
-                                        <li><a href="#">Accessories</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+                    <div class="nav-item"><a href="#">Khám phá</a></div>
+                    <div class="nav-item"><a href="#">Món chính</a></div>
+                    <div class="nav-item"><a href="#">Ăn vặt</a></div>
+                    <div class="nav-item"><a href="#">Đồ uống</a></div>
+                    <div class="nav-item"><a href="#" style="color: #ff4757;">Ưu đãi đặc biệt</a></div>
                 </div>
-                <div class="nav-backdrop"></div>
 
                 <div class="nav-actions">
                     <div class="search-container">
                         <i class="fa-solid fa-magnifying-glass search-icon-btn"></i>
-                        <input type="text" placeholder="Search">
+                        <input type="text" placeholder="Tìm món ăn hoặc quán...">
                     </div>
-                    <a href="http://localhost:8080/favorites" class="action-icon"><i class="fa-regular fa-heart"></i></a>
-                    <a href="#" class="action-icon"><i class="fa-solid fa-bag-shopping"></i></a>
+                    <a href="http://localhost:8080/favorites" class="action-icon"><i class="fa-solid fa-heart"></i></a>
+                    <a href="http://localhost:8080/cart" class="action-icon"><i class="fa-solid fa-cart-shopping"></i></a>
                 </div>
             </div>
         </nav>
 
         <div class="promo-bar-wrapper">
-            <div class="inner-content promo-content" style="display: block;">
-                <div class="promo-text">Free Standard Delivery & 30-Day Free Returns</div>
-                <div class="promo-subtext">
-                    <a href="#">Join Now</a>
-                    <a href="#">View Details</a>
-                </div>
+            <div class="inner-content promo-content" style="display: block; background-color: #fff9e6; color: #d48806;">
+                <div class="promo-text">🎁 Ưu đãi độc quyền dành riêng cho tín đồ ẩm thực</div>
             </div>
         </div>
     </header>
-     <div class="search-overlay" id="searchOverlay">
+
+    <div class="search-overlay" id="searchOverlay">
         <div class="search-overlay-content">
             <div class="search-top-bar">
                 <a href="#" class="overlay-logo">
-                    <img src="image/icon.png" alt="Nike">
+                    <i class="fa-solid fa-utensils" style="font-size: 28px; color: #ff4757;"></i>
                 </a>
-
                 <div class="big-search-container">
                     <i class="fa-solid fa-magnifying-glass search-icon-big"></i>
-                    <input type="text" placeholder="Search" id="bigSearchInput">
+                    <input type="text" placeholder="Hôm nay bạn muốn ăn gì?" id="bigSearchInput">
                 </div>
-
-                <button class="btn-cancel" onclick="closeSearch()">Cancel</button>
+                <button class="btn-cancel" onclick="closeSearch()">Hủy</button>
             </div>
 
             <div class="search-suggestions">
-                <p class="suggestion-title">Popular Search Terms</p>
+                <p class="suggestion-title">Món ngon đang lên xu hướng</p>
                 <div class="tags-container">
-                    <a href="#" class="search-tag">luka 5</a>
-                    <a href="#" class="search-tag">air force 1</a>
-                    <a href="#" class="search-tag">jordan</a>
-                    <a href="#" class="search-tag">air max</a>
-                    <a href="#" class="search-tag">basketball shoes</a>
-                    <a href="#" class="search-tag">nike tech</a>
+                    <a href="#" class="search-tag">Trà sữa full topping</a>
+                    <a href="#" class="search-tag">Bún chả Hà Nội</a>
+                    <a href="#" class="search-tag">Pizza hải sản</a>
+                    <a href="#" class="search-tag">Gà rán giòn rụm</a>
+                    <a href="#" class="search-tag">Cà phê muối</a>
                 </div>
             </div>
         </div>
         <div class="overlay-backdrop" onclick="closeSearch()"></div>
     </div>
+
     <main class="favourites-container">
-    <h1 class="favourites-header-title">Favourites</h1>
+        <h1 class="favourites-header-title">Quán ngon & Món yêu thích</h1>
 
-    <div class="empty-state-wrapper">
-        <p class="empty-state-message">Items added to your Favourites will be saved here.</p>
-    </div>
-</main>
+        <div class="empty-state-wrapper">
+            <div style="font-size: 64px; color: #e5e5e5; margin-bottom: 20px;">
+                <i class="fa-solid fa-bowl-food"></i>
+            </div>
+            <p class="empty-state-message">Chưa có món ăn nào trong danh sách. Hãy "Thả tim" món bạn thích để lưu lại đây nhé!</p>
+            <a href="http://localhost:8080/home" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #ff4757; color: white; text-decoration: none; border-radius: 25px; font-weight: bold;">Khám phá ngay</a>
+        </div>
+    </main>
 
-<script src="/image/js/Favorite.js"></script>
+    <footer class="nike-footer" style="background: #f1f2f6;">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Về Foodie Express</h4>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Blog ẩm thực</a></li>
+                    <li><a href="#">Cơ hội nghề nghiệp</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Hỗ trợ khách hàng</h4>
+                <ul>
+                    <li><a href="#">Tình trạng đơn hàng</a></li>
+                    <li><a href="#">Chính sách hoàn tiền</a></li>
+                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                    <li><a href="#">Liên hệ hỗ trợ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Đối tác</h4>
+                <ul>
+                    <li><a href="#">Mở cửa hàng trên Foodie</a></li>
+                    <li><a href="#">Đăng ký tài xế</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Kết nối với chúng tôi</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Foodie Express. Đam mê món ngon mỗi ngày.</span>
+        </div>
+    </footer>
+
+    <script src="/image/js/Favorite.js"></script>
 </body>
 </html>
